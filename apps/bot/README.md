@@ -1,4 +1,4 @@
-# Vocab Bot
+# Uber Translator
 
 Telegram bot for vocabulary learning: personal dictionary, spaced repetition (SRS), game-like tasks, AI assistance, gamification, and Telegram Stars monetization.
 

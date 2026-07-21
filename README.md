@@ -4,14 +4,14 @@ Monorepo with two apps:
 
 | Component | Description |
 |-----------|-------------|
-| **[Vocab Bot](apps/bot/)** | Telegram vocabulary trainer — SRS, games, AI, gamification, Telegram Stars monetization |
+| **[Uber Translator](apps/bot/)** | Telegram vocabulary trainer — SRS, games, AI, gamification, Telegram Stars monetization |
 | **Web Translator** | Lightweight React (Vite) translator for quick text translation in the browser |
 
-The main product is **Vocab Bot**: users build a personal dictionary, review words on a schedule, complete interactive exercises, and optionally connect their own AI provider.
+The main product is **Uber Translator**: users build a personal dictionary, review words on a schedule, complete interactive exercises, and optionally connect their own AI provider.
 
 ---
 
-## Vocab Bot — highlights
+## Uber Translator — highlights
 
 ### Core learning
 - **Dictionary & decks** — send a word in chat → auto-translate and save; `/add`, `/find`, `/delete`, `/my`
@@ -66,7 +66,7 @@ The main product is **Vocab Bot**: users build a personal dictionary, review wor
 
 ---
 
-## Quick start — Vocab Bot
+## Quick start — Uber Translator
 
 ### Requirements
 
@@ -178,7 +178,7 @@ apps/bot/src/
 
 ```
 uber-translator/
-├── apps/bot/              # Telegram Vocab Bot
+├── apps/bot/              # Telegram Uber Translator
 │   ├── src/               # Application source
 │   ├── alembic/           # Database migrations
 │   ├── tests/             # Unit & integration tests
