@@ -1,0 +1,108 @@
+services:
+
+  redis:
+
+    image: redis:7-alpine
+
+    container_name: vocab-bot-redis
+
+    ports:
+
+      - "6379:6379"
+
+    volumes:
+
+      - redis_data:/data
+
+    healthcheck:
+
+      test: ["CMD", "redis-cli", "ping"]
+
+      interval: 5s
+
+      timeout: 5s
+
+      retries: 5
+
+
+
+  bot:
+
+    build:
+
+      context: .
+
+      dockerfile: Dockerfile
+
+    container_name: vocab-bot
+
+    env_file:
+
+      - .env
+
+    environment:
+
+      REDIS_URL: redis://redis:6379/0
+
+      DATABASE_URL: sqlite+aiosqlite:///./data/vocab_bot.db
+
+    depends_on:
+
+      redis:
+
+        condition: service_healthy
+
+    volumes:
+
+      - bot_data:/app/data
+
+    ports:
+
+      - "8080:8080"
+
+    restart: unless-stopped
+
+
+
+  notification-worker:
+
+    build:
+
+      context: .
+
+      dockerfile: Dockerfile
+
+    container_name: vocab-bot-notifications
+
+    env_file:
+
+      - .env
+
+    environment:
+
+      REDIS_URL: redis://redis:6379/0
+
+      DATABASE_URL: sqlite+aiosqlite:///./data/vocab_bot.db
+
+    command: ["python", "-m", "notification_worker"]
+
+    depends_on:
+
+      redis:
+
+        condition: service_healthy
+
+    volumes:
+
+      - bot_data:/app/data
+
+    restart: unless-stopped
+
+
+
+volumes:
+
+  redis_data:
+
+  bot_data:
+
